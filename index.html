@@ -33,7 +33,7 @@
       },
     };
   </script>
-  
+
 <style>
     :root { color-scheme: dark; }
     html[data-theme="light"] { color-scheme: light; }
@@ -138,7 +138,7 @@
       background: rgba(74, 168, 255, 0.45);
       border-color: #f1f5f9;
     }
-  
+
 body{font-family:'Hind Siliguri',Inter,sans-serif}
 .wrap{display:grid;gap:16px;max-width:1500px;margin:auto;padding:12px;align-items:start}
 @media(min-width:640px){.wrap{gap:22px;padding:18px}}
@@ -171,7 +171,6 @@ body{font-family:'Hind Siliguri',Inter,sans-serif}
           aria-label="YouTube study player"
           class="group/player relative isolate aspect-video max-h-[calc(100vh-3.5rem)] w-full overflow-hidden rounded-2xl sm:rounded-[20px] border border-white/10 bg-black text-white shadow-panel outline-none focus-visible:ring-2 focus-visible:ring-gold is-ui-hidden"
         >
-          <!-- Cropped nocookie YouTube embed -->
           <div class="rm-crop-stage absolute inset-0 bg-black">
             <div class="rm-crop-inner">
               <div id="yt-player-host" class="h-full w-full"></div>
@@ -179,195 +178,100 @@ body{font-family:'Hind Siliguri',Inter,sans-serif}
           </div>
 
           <img id="poster" alt="">
-          <!-- Transparent click overlay for play/pause & double-click fullscreen / mobile double-tap seek -->
-          <div
-            id="clickOverlay"
-            class="absolute inset-0 z-[2] cursor-pointer select-none touch-manipulation"
-          ></div>
+          <div id="clickOverlay" class="absolute inset-0 z-[2] cursor-pointer select-none touch-manipulation"></div>
 
-          <!-- Mobile Left/Right Double-Tap Seek Feedback -->
           <div id="skipLeftBadge" class="pointer-events-none absolute inset-y-0 left-0 z-[3] flex w-1/3 items-center justify-center opacity-0">
-            <div class="rounded-full bg-black/70 px-3.5 py-2 text-xs sm:text-sm font-bold text-white backdrop-blur-sm border border-white/15">
-              « -10s
-            </div>
+            <div class="rounded-full bg-black/70 px-3.5 py-2 text-xs sm:text-sm font-bold text-white backdrop-blur-sm border border-white/15">« -10s</div>
           </div>
           <div id="skipRightBadge" class="pointer-events-none absolute inset-y-0 right-0 z-[3] flex w-1/3 items-center justify-center opacity-0">
-            <div class="rounded-full bg-black/70 px-3.5 py-2 text-xs sm:text-sm font-bold text-white backdrop-blur-sm border border-white/15">
-              +10s »
-            </div>
+            <div class="rounded-full bg-black/70 px-3.5 py-2 text-xs sm:text-sm font-bold text-white backdrop-blur-sm border border-white/15">+10s »</div>
           </div>
 
-          <!-- Center Play/Resume Button when paused -->
-          <button
-            type="button"
-            id="centerPlayBtn"
-            aria-label="Play video"
-            class="pointer-events-auto absolute top-1/2 left-1/2 z-[3] flex size-14 sm:size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-gold/40 bg-gold text-on-gold shadow-gold-ring transition duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-          >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 4v16l13-8z"></path>
-            </svg>
+          <button type="button" id="centerPlayBtn" aria-label="Play video" class="pointer-events-auto absolute top-1/2 left-1/2 z-[3] flex size-14 sm:size-16 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-gold/40 bg-gold text-on-gold shadow-gold-ring transition duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
           </button>
 
-          <!-- Minimal top-right status badge only (no title text) -->
           <div id="statusBadgeWrap" class="pointer-events-none absolute top-2.5 right-3 sm:top-3 sm:right-4 z-[3] transition-opacity duration-200">
-            <span id="playerStatusPill" class="rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 text-[11px] font-semibold text-gold backdrop-blur-sm">
-              Ready
-            </span>
+            <span id="playerStatusPill" class="rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 text-[11px] font-semibold text-gold backdrop-blur-sm">Ready</span>
           </div>
 
-          <!-- Bottom custom control bar -->
-          <div
-            id="controlsBar"
-            class="absolute inset-x-0 bottom-0 z-[4] bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2 sm:px-3 pt-8 pb-2 sm:pb-2.5 transition-opacity duration-200"
-          >
+          <div id="controlsBar" class="absolute inset-x-0 bottom-0 z-[4] bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2 sm:px-3 pt-8 pb-2 sm:pb-2.5 transition-opacity duration-200">
             <div class="flex flex-col gap-1">
-              <!-- Seek slider -->
               <div class="px-1">
-                <div
-                  id="seekSlider"
-                  role="slider"
-                  tabindex="0"
-                  aria-label="Seek video"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-valuenow="0"
-                  aria-valuetext="0:00 of 0:00"
-                  class="group/seek relative flex h-5 w-full cursor-pointer touch-none items-center outline-none"
-                >
+                <div id="seekSlider" role="slider" tabindex="0" aria-label="Seek video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 of 0:00" class="group/seek relative flex h-5 w-full cursor-pointer touch-none items-center outline-none">
                   <div class="relative h-1 w-full overflow-hidden rounded-full bg-white/25 transition-[height] duration-150 group-hover/seek:h-1.5">
                     <div id="bufferedFill" class="rm-fill absolute inset-y-0 left-0 w-full bg-white/35" style="transform: scaleX(0);"></div>
                     <div id="playedFill" class="rm-fill absolute inset-y-0 left-0 w-full bg-gold" style="transform: scaleX(0);"></div>
                   </div>
-                  <span
-                    id="seekThumb"
-                    aria-hidden="true"
-                    class="pointer-events-none absolute top-1/2 left-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold shadow transition-transform duration-150 scale-0 group-hover/seek:scale-100"
-                  ></span>
+                  <span id="seekThumb" aria-hidden="true" class="pointer-events-none absolute top-1/2 left-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold shadow transition-transform duration-150 scale-0 group-hover/seek:scale-100"></span>
                 </div>
               </div>
 
-              <!-- Controls row -->
               <div class="flex items-center gap-0.5 sm:gap-1">
-                <button
-                  type="button"
-                  id="playPauseBtn"
-                  aria-label="Play"
-                  title="Play (Space)"
-                  class="flex size-9 sm:size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
-                >
-                  <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M7 4v16l13-8z"></path>
-                  </svg>
-                  <svg id="pauseIcon" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
-                  </svg>
+                <button type="button" id="playPauseBtn" aria-label="Play" title="Play (Space)" class="flex size-9 sm:size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
+                  <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
+                  <svg id="pauseIcon" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"></path></svg>
                 </button>
 
-                <!-- PC-only: 10s Back & 10s Forward between Play/Pause and Sound -->
-                <button
-                  type="button"
-                  id="back10Btn"
-                  aria-label="Rewind 10 seconds"
-                  title="Rewind 10s (J)"
-                  class="hidden sm:flex size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
-                >
+                <button type="button" id="back10Btn" aria-label="Rewind 10 seconds" title="Rewind 10s (J)" class="hidden sm:flex size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-                    <path d="M3 3v5h5"></path>
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path>
                     <text x="12" y="15" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">10</text>
                   </svg>
                 </button>
-                <button
-                  type="button"
-                  id="fwd10Btn"
-                  aria-label="Forward 10 seconds"
-                  title="Forward 10s (L)"
-                  class="hidden sm:flex size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
-                >
+                <button type="button" id="fwd10Btn" aria-label="Forward 10 seconds" title="Forward 10s (L)" class="hidden sm:flex size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
-                    <path d="M21 3v5h-5"></path>
+                    <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path>
                     <text x="12" y="15" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">10</text>
                   </svg>
                 </button>
 
-                <!-- Mute & Volume -->
                 <div class="group/vol flex items-center">
-                  <button
-                    type="button"
-                    id="muteBtn"
-                    aria-label="Mute"
-                    title="Mute (M)"
-                    class="flex size-9 sm:size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
-                  >
-                    <svg id="volOnIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M11 5L6 9H3v6h3l5 4z"></path>
-                      <path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"></path>
-                    </svg>
-                    <svg id="volOffIcon" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M11 5L6 9H3v6h3l5 4z"></path>
-                      <path d="M23 9l-6 6M17 9l6 6"></path>
-                    </svg>
+                  <button type="button" id="muteBtn" aria-label="Mute" title="Mute (M)" class="flex size-9 sm:size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
+                    <svg id="volOnIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"></path></svg>
+                    <svg id="volOffIcon" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M23 9l-6 6M17 9l6 6"></path></svg>
                   </button>
-                  <input
-                    id="volumeSlider"
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value="100"
-                    aria-label="Volume"
-                    class="hidden sm:block h-1 w-0 cursor-pointer opacity-0 accent-gold transition-[width,margin,opacity] duration-200 group-focus-within/vol:mr-2 group-focus-within/vol:w-20 group-focus-within/vol:opacity-100 group-hover/vol:mr-2 group-hover/vol:w-20 group-hover/vol:opacity-100"
-                  />
+                  <input id="volumeSlider" type="range" min="0" max="100" step="1" value="100" aria-label="Volume" class="hidden sm:block h-1 w-0 cursor-pointer opacity-0 accent-gold transition-[width,margin,opacity] duration-200 group-focus-within/vol:mr-2 group-focus-within/vol:w-20 group-focus-within/vol:opacity-100 group-hover/vol:mr-2 group-hover/vol:w-20 group-hover/vol:opacity-100">
                 </div>
 
-                <span id="timeDisplay" class="ml-1 text-[11px] sm:text-[13px] font-semibold whitespace-nowrap tabular-nums">
-                  0:00 <span class="text-white/60">/ 0:00</span>
-                </span>
-
+                <span id="timeDisplay" class="ml-1 text-[11px] sm:text-[13px] font-semibold whitespace-nowrap tabular-nums">0:00 <span class="text-white/60">/ 0:00</span></span>
                 <span class="flex-1"></span>
 
-                <!-- Settings popover -->
                 <div class="relative">
-                  <button
-                    type="button"
-                    id="settingsBtn"
-                    aria-label="Player settings"
-                    title="Settings"
-                    aria-expanded="false"
-                    class="flex size-9 sm:size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
-                  >
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path>
-                      <circle cx="15" cy="7" r="2"></circle>
-                      <circle cx="9" cy="17" r="2"></circle>
-                    </svg>
+                  <button type="button" id="settingsBtn" aria-label="Player settings" title="Settings" aria-expanded="false" class="flex size-9 sm:size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>
                   </button>
-                  <div
-                    id="settingsMenu"
-                    class="rm-surface hidden absolute right-0 bottom-12 z-20 w-56 sm:w-60 rounded-2xl border border-white/15 bg-card p-3 text-xs shadow-panel"
-                  >
+                  <div id="settingsMenu" class="rm-surface hidden absolute right-0 bottom-12 z-20 w-56 sm:w-60 rounded-2xl border border-white/15 bg-card p-3 text-xs shadow-panel">
                     <div class="mb-2.5 flex items-center justify-between">
                       <span class="font-bold text-white">Captions (CC)</span>
-                      <button
-                        type="button"
-                        id="ccToggleBtn"
-                        class="cursor-pointer rounded-full border border-white/15 bg-card-2 px-2.5 py-1 text-[11px] font-bold text-mute transition"
-                      >
-                        OFF
-                      </button>
+                      <button type="button" id="ccToggleBtn" class="cursor-pointer rounded-full border border-white/15 bg-card-2 px-2.5 py-1 text-[11px] font-bold text-mute transition">OFF</button>
                     </div>
                     <div class="mb-3 flex items-center justify-between">
                       <span class="font-bold text-white">Loop video</span>
-                      <button
-                        type="button"
-                        id="loopToggleBtn"
-                        class="cursor-pointer rounded-full border border-white/15 bg-card-2 px-2.5 py-1 text-[11px] font-bold text-mute transition"
-                      >
-                        OFF
-                      </button>
+                      <button type="button" id="loopToggleBtn" class="cursor-pointer rounded-full border border-white/15 bg-card-2 px-2.5 py-1 text-[11px] font-bold text-mute transition">OFF</button>
                     </div>
                     <div class="border-t border-white/10 pt-2.5">
                       <p class="m-0 mb-1.5 font-bold text-mute">Playback speed</p>
-                      
+                      <div id="speedOptions" class="grid grid-cols-4 gap-1"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" id="pipBtn" aria-label="Picture in picture" title="Picture in picture" class="hidden sm:flex size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor"></rect></svg>
+                </button>
+                <button type="button" id="theatreBtn" aria-label="Theatre mode" title="Theatre mode (T)" aria-pressed="false" class="hidden lg:flex size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="12" rx="2"></rect></svg>
+                </button>
+                <button type="button" id="fullscreenBtn" aria-label="Fullscreen" title="Fullscreen (F)" class="flex size-9 sm:size-10 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-white transition hover:bg-white/15 hover:text-gold focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"></path></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+    <p id="notice" class="text-gold text-sm" role="status">ক্লাস লিস্ট লোড হচ্ছে…</p>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0"><p id="classNo" class="text-sm font-bold text-gold"></p><h2 id="nowTitle" class="text-lg sm:text-xl font-bold"></h2></div>
+      <div class="flex flex-wrap gap-2">
+        <a class="btn text-gold font-semibold hidden" id="slideBtn" target="_blank" rel="noo
